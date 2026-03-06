@@ -1,0 +1,409 @@
+/* -------------------- CSS Variables (Themes) -------------------- */
+:root {
+  /* Light mode (default) */
+  --bg: #f6f8ff;
+  --card-bg: #ffffff;
+  --primary: #6c63ff;
+  --text: #111827;
+  --text-light: #4b5563;
+  --border: #e5e7eb;
+  --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+  --glow: 0 0 15px rgba(108, 99, 255, 0.5);
+  --sidebar-bg: rgba(255, 255, 255, 0.8);
+  --header-bg: rgba(255, 255, 255, 0.7);
+}
+
+.dark-mode {
+  --bg: #0b0f1f;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --primary: #7c5cff;
+  --text: #f9fafb;
+  --text-light: #d1d5db;
+  --border: #1f2937;
+  --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  --glow: 0 0 20px rgba(124, 92, 255, 0.6);
+  --sidebar-bg: rgba(10, 15, 30, 0.9);
+  --header-bg: rgba(10, 15, 30, 0.8);
+}
+
+/* -------------------- Global Styles -------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.2s;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism base */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow);
+}
+
+/* -------------------- Header -------------------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hamburger, .theme-toggle, .close-sidebar {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+
+.hamburger:hover, .theme-toggle:hover {
+  background: rgba(128, 128, 128, 0.1);
+}
+
+/* -------------------- Sidebar -------------------- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -280px;
+  width: 260px;
+  height: 100vh;
+  background: var(--sidebar-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid var(--border);
+  transition: left 0.3s ease;
+  z-index: 100;
+  padding: 1.5rem 1rem;
+  box-shadow: var(--shadow);
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.sidebar-menu {
+  list-style: none;
+}
+
+.sidebar-menu li {
+  margin: 1.5rem 0;
+}
+
+.sidebar-menu a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  border-radius: 14px;
+  transition: background 0.2s;
+}
+
+.sidebar-menu a:hover {
+  background: rgba(108, 99, 255, 0.1);
+  color: var(--primary);
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(3px);
+  z-index: 50;
+  display: none;
+}
+
+.overlay.show {
+  display: block;
+}
+
+/* -------------------- Main Container -------------------- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* -------------------- Hero -------------------- */
+.hero {
+  text-align: center;
+  margin: 3rem 0 4rem;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, var(--primary), #ff7b9c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  color: var(--text-light);
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.5rem 1.5rem;
+  background: var(--card-bg);
+  border-radius: 40px;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+}
+
+/* -------------------- Services Grid -------------------- */
+.services-section h2, .order-section h2 {
+  margin-bottom: 2rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.service-card {
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--glow);
+}
+
+.service-card img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 16px;
+  margin-bottom: 1rem;
+}
+
+.service-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.service-card p {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin: 0.3rem 0;
+}
+
+.service-card .price {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+/* -------------------- Order Form -------------------- */
+.order-card {
+  border-radius: 32px;
+  padding: 2rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.price-preview {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 1.5rem 0;
+}
+
+.btn-glow {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: var(--glow);
+  width: 100%;
+}
+
+.btn-glow:hover {
+  transform: scale(1.02);
+  filter: brightness(1.1);
+}
+
+/* -------------------- Admin Panel -------------------- */
+.admin-lock {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+.lock-card {
+  padding: 2rem;
+  border-radius: 32px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+}
+
+.lock-card input {
+  width: 100%;
+  padding: 0.8rem;
+  margin: 1rem 0;
+  border-radius: 30px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+}
+
+.admin-form {
+  padding: 2rem;
+  border-radius: 32px;
+  margin: 2rem 0;
+}
+
+.admin-list .service-item {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid var(--border);
+}
+
+.service-item img {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.service-item .info {
+  flex: 1;
+}
+
+.service-item .actions button {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  font-size: 1.2rem;
+  margin: 0 0.3rem;
+  cursor: pointer;
+}
+
+.service-item .actions button:hover {
+  color: var(--primary);
+}
+
+/* -------------------- Terms Page -------------------- */
+.terms-card {
+  padding: 2rem;
+  border-radius: 32px;
+  margin-top: 2rem;
+}
+
+.terms-card h2 {
+  margin: 1.5rem 0 0.5rem;
+}
+
+.terms-card p {
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* -------------------- Responsive -------------------- */
+@media (max-width: 640px) {
+  header {
+    padding: 1rem;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .container {
+    padding: 1rem;
+  }
+  .service-card {
+    padding: 1rem;
+  }
+}
